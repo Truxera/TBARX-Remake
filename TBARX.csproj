@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\tModLoader.targets" />
+  <PropertyGroup>
+    <AssemblyName>TBARX</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <FxcPath>$(MSBuildProjectDirectory)\..\..\FXC\fxc.exe</FxcPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ShaderSource Include="Assets\Effects\**\*.fx" />
+  </ItemGroup>
+  <Target Name="CompileShaders" BeforeTargets="BeforeBuild" Condition="Exists('$(FxcPath)')" Inputs="@(ShaderSource)" Outputs="@(ShaderSource->'%(RootDir)%(Directory)%(Filename).fxc')">
+    <Exec Command="&quot;$(FxcPath)&quot; /nologo /T fx_2_0 &quot;%(ShaderSource.FullPath)&quot; /Fo &quot;%(ShaderSource.RootDir)%(ShaderSource.Directory)%(ShaderSource.Filename).fxc&quot;" />
+  </Target>
+</Project>

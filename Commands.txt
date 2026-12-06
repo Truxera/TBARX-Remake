@@ -1,0 +1,35 @@
+Type these in the chat. In multiplayer only the server owner, and the players allowed.
+
+/stand <sp|tw|kc|hg|sc|mr|none> [player name]
+    Gives you a Stand, or gives it to another player in the world.
+    sp = Star Platinum, tw = The World, kc = King Crimson,
+    hg = Hierophant Green, sc = Silver Chariot, mr = Magician's Red,
+    none = removes your Stand.
+
+/standarrow [player name]
+    Gives a Stand Arrow to you, or to another player in the world.
+
+/standlevel <N|auto> [player name]
+    Changes the level of your Stand (0-17, or 0-49 with Calamity), or of
+    another player's Stand. "auto" goes back to the level from the milestones.
+
+/standcd [player name]
+    Turns short cooldowns (5 seconds at most) on or off for every ability,
+    for you or for another player.
+
+/standdev
+    Turns dev mode on or off. While it is on, click the milestones in the
+    Progress tab of the Speedwagon Foundation Archive to mark them as done or not done.
+
+/standdev reset
+    Clears every milestone marked with dev mode.
+
+/standperm add <player name>
+/standperm remove <player name>
+/standperm list
+    Server owner only: allows or removes a player's access to the commands
+    above. The list is saved with the world. On a dedicated server it can also
+    be typed in the server console.
+
+Keys: set Summon / Dismiss Stand, Stand Ability 1, Stand Ability 2 and
+Speedwagon Foundation Archive in Settings > Controls.

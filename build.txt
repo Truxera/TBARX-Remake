@@ -1,0 +1,4 @@
+displayName = TBAR
+author = TBARX
+version = 1.1.0
+buildIgnore = *.csproj, *.user, *.sln, obj\*, bin\*, .vs\*, .git\*, .gitignore, *.md, *.fx, Comandos.txt, Commands.txt

@@ -1,0 +1,316 @@
+Keybinds: {
+	SummonStand.DisplayName: Invocar / Guardar Stand
+	StandSkill1.DisplayName: Habilidade 1 do Stand
+	StandSkill2.DisplayName: Habilidade 2 do Stand
+	StandArchive.DisplayName: Arquivo da Fundação Speedwagon
+}
+
+Items: {
+	StandArrow: {
+		DisplayName: Flecha de Stand
+		Tooltip:
+			'''
+			Uma ponta de flecha antiga que desperta o Stand adormecido em quem ela atravessa
+			Use para escolher qual Stand vai despertar
+			'''
+	}
+}
+
+Buffs: {
+	MagiBurnBuff: {
+		DisplayName: Queimadura Rubra
+		Description: Queimando nas chamas do Magician's Red
+	}
+
+	KcBleedBuff: {
+		DisplayName: Ferida Apagada
+		Description: Sangrando pelo golpe do King Crimson
+	}
+}
+
+Projectiles: {
+	KnifeProjectile.DisplayName: Faca do The World
+	StarPlatinumStand.DisplayName: Star Platinum
+	TheWorldStand.DisplayName: The World
+	KingCrimsonStand.DisplayName: King Crimson
+	HierophantGreenStand.DisplayName: Hierophant Green
+	SilverChariotStand.DisplayName: Silver Chariot
+	MagiciansRedStand.DisplayName: Magician's Red
+	MagiFireball.DisplayName: Bola de Fogo
+	MagiFalcon.DisplayName: Falcão de Fogo
+	MagiCross.DisplayName: Cruz de Fogo
+	EmeraldShardProjectile.DisplayName: Esmeralda
+	SharpEmeraldProjectile.DisplayName: Esmeralda Afiada
+}
+
+Stands: {
+	None: nenhum
+	StarPlatinum: Star Platinum
+	TheWorld: The World
+	KingCrimson: King Crimson
+	HierophantGreen: Hierophant Green
+	SilverChariot: Silver Chariot
+	MagiciansRed: Magician's Red
+}
+
+Skills: {
+	Generic: {
+		Skill1: Habilidade 1
+		Skill2: Habilidade 2
+	}
+
+	StarPlatinum: {
+		Skill1: Guarda Estelar
+		Skill2: Star Platinum: The World
+		Passive: Durão
+		Passive2: Precisão Cirúrgica
+	}
+
+	TheWorld: {
+		Skill1: Passo no Tempo Parado
+		Skill2: ZA WARUDO
+		Passive: Sangue Imortal
+	}
+
+	KingCrimson: {
+		Skill1: Golpe Apagado
+		Skill2: Apagar o Tempo
+		Passive: Epitáfio
+		Passive2: Ferida Apagada
+	}
+
+	HierophantGreen: {
+		Skill1: Esmeralda Afiada
+		Skill2: Emerald Splash de 20 Metros
+		Passive: Fios ao Vento
+	}
+
+	SilverChariot: {
+		Skill1: Parada e Resposta
+		Skill2: Estocada Relâmpago
+		Passive: Sem Armadura
+	}
+
+	MagiciansRed: {
+		Skill1: Chamas do Mágico
+		Skill2: Furacão Cruz de Fogo
+		Passive: Chama Implacável
+	}
+}
+
+UI.PassiveKey: P
+
+Checks: {
+	Life400: 400 de vida máxima (15 Cristais de Vida)
+	Life500: 500 de vida máxima (20 Frutas da Vida)
+	Mana200: 200 de mana máxima (9 Cristais de Mana)
+	Mechs: Os três chefes mecânicos
+	Or: "{0} ou {1}"
+	And: "{0} e {1}"
+	ProfanedGuardians: Guardiões Profanados
+	ExoMechs: Exo Mechs
+	Consume: Consumir: {0}
+}
+
+Messages: {
+	StandStronger: Seu Stand ficou mais forte! (nível {0}/{1})
+	NoStand: Você ainda não tem um Stand. Use uma Flecha de Stand.
+	StandAwakened: Seu Stand despertou: {0}  (defina as teclas em Configurações > Controles)
+	ShaderDisabled: TBAR: efeito de tela desativado ({0})
+	GivenStand: Você recebeu o Stand {0} de {1}!
+	WebDeath: "{0} se prendeu na teia do Hierophant Green de {1}"
+}
+
+Commands: {
+	Stand: {
+		Usage: /stand sp | tw | kc | hg | sc | mr | none [nome do personagem]
+		Description: Define seu Stand (teste).
+		Reply: Stand: {0}
+		ReplyKeys: Stand: {0} (defina as teclas em Configurações > Controles)
+		NotFound: Nenhum jogador chamado "{0}" no mundo.
+		Gave: Stand {0} dado para {1}.
+	}
+
+	StandLevel: {
+		Usage: /standlevel 0-17 (0-49 com Calamity) | auto [nome do personagem]
+		Description: Força o nível do seu Stand ou o de outro jogador (testes).
+		Forced: Nível forçado: {0}
+		Auto: Nível automático: {0}
+		ForcedOther: O Stand de {0} agora está no nível {1}.
+		AutoOther: O Stand de {0} voltou ao nível automático ({1}).
+		ByOther: "{0} colocou o seu Stand no nível {1}."
+		AutoByOther: "{0} voltou o seu Stand ao nível automático ({1})."
+	}
+
+	StandCd: {
+		Usage: /standcd [nome do personagem]
+		Description: Liga/desliga recargas de 5 segundos em todas as habilidades, pra você ou outro jogador (testes).
+		On: Recargas de teste: 5 s em tudo.
+		Off: Recargas normais.
+		OnOther: Recargas de teste ligadas para {0}.
+		OffOther: Recargas normais de novo para {0}.
+		OnByOther: "{0} ligou as recargas de teste para você (5 s em tudo)."
+		OffByOther: "{0} voltou as suas recargas ao normal."
+	}
+
+	NoPermission: Só o dono do servidor e os jogadores que ele liberar podem usar este comando.
+
+	StandPerm: {
+		Usage: /standperm add <nome> | remove <nome> | list
+		Description: Dono do servidor: libera ou tira o acesso de um jogador aos comandos de Stand.
+		Added: "{0} agora pode usar os comandos de Stand."
+		Removed: "{0} não pode mais usar os comandos de Stand."
+		NotGranted: "{0} não estava na lista."
+		List: Jogadores liberados: {0}
+		ListEmpty: Nenhum jogador liberado ainda, só o dono do servidor.
+		HostOnly: Só o dono do servidor pode mudar as permissões.
+		SingleOnly: Permissões só existem no multiplayer, no singleplayer todos os comandos funcionam.
+	}
+
+	StandArrow: {
+		Usage: /standarrow [nome do personagem]
+		Description: Dá uma Flecha de Stand para você ou para outro jogador.
+		Gave: Você recebeu uma Flecha de Stand.
+		GaveOther: Flecha de Stand entregue para {0}.
+		ByOther: "{0} te deu uma Flecha de Stand."
+	}
+
+	StandDev: {
+		Description: Modo dev: clique nos marcos do Arquivo para forçar concluído/não concluído (só conta pro nível do Stand). /standdev reset limpa.
+		On: Modo dev LIGADO: abra o Arquivo na aba Progresso e clique nos marcos.
+		Off: Modo dev desligado (os marcos forçados continuam valendo; use /standdev reset para limpar).
+		Reset: Marcos forçados limpos.
+	}
+}
+
+Archive: {
+	DevHint: MODO DEV: clique num marco para forçar concluído ou não concluído (só para o nível do Stand)
+	Title: Arquivo da Fundação Speedwagon
+	Subtitle: Registros confidenciais sobre usuários de Stand
+
+	Tabs: {
+		Profile: Ficha
+		Skills: Habilidades
+		Progress: Progresso
+	}
+
+	Level: Nível {0}/{1}
+	ModeVanilla: Progressão: Vanilla
+	ModeCalamity: Progressão: Calamity
+	Locked: ???
+	LockedTitle: Registro confidencial
+	LockedText: A Fundação ainda não tem dados sobre este Stand, desperte-o com uma Flecha de Stand para liberar a ficha.
+	NoKey: sem tecla
+
+	Tier: {
+		Pre: Pré-Hardmode
+		Hardmode: Hardmode
+		Post: Pós-Moon Lord
+	}
+
+	Milestones: Marcos: {0}/{1}
+	DamageTitle: Tipo de dano:
+	DamagePick: clique para escolher
+	DamageFixed: único tipo deste Stand
+	DamageOptions: opções deste Stand
+
+	Dmg: {
+		Ranged: À distância
+		Magic: Mágico
+		Melee: Físico
+		Summon: Lacaio
+		Rogue: Ladino
+	}
+
+	ParamTitle: Parâmetros do Stand
+
+	Param: {
+		Power: Poder Destrutivo
+		Speed: Velocidade
+		Range: Alcance
+		Durability: Durabilidade
+		Precision: Precisão
+		Potential: Potencial
+	}
+
+	StatsTitle: Dados de combate
+	PunchDps: Socos: {0} de DPS
+	ThrustDps: Estocadas: {0} de DPS
+	ShotsDps: Disparos: {0} de DPS, ignora {1} de defesa
+	RushDps: Rush: {0} de DPS, ignora {1} de defesa
+	FinisherLine: Finalização: {0} de DPS, ignora {1} de defesa
+	RangeLine: Alcance: {0} blocos
+	ShardsLine: Esmeraldas por disparo: {0}
+	DashesLine: Investidas na finalização: {0}
+	BleedLine: Sangramento: {0} de dano {1} por segundo, por {2}s
+	FireballDps: Bolas de fogo: {0} de DPS, explodem em {1} blocos de raio
+	FalconLine: Falcão de fogo: {0} de dano, explode em {1} blocos de raio
+	BurnLine: Queimadura: {0} de dano mágico por segundo, por {1}s
+	Skill1Label: Habilidade 1
+	Skill2Label: Habilidade 2
+	PassiveLabel: Passiva
+	KeysHint: Invocar/guardar: {0}  ·  Arquivo: {1}  ·  time stop e Apagar o Tempo: segure a tecla 1s para encerrar antes (teclas em Configurações > Controles)
+	ProgressText: Cada marco deixa seu Stand mais forte. Os chefes contam na primeira vez que este personagem os derrota.
+	Next: Próximo marco: {0}
+	AllDone: Todos os marcos concluídos, seu Stand está no auge!
+
+	Lore: {
+		StarPlatinum: Um Stand de força esmagadora e precisão cirúrgica. Seus olhos enxergam o que nenhum humano veria e seus punhos chegam antes que o inimigo consiga piscar. Quando a hora exige, o Star Platinum entra num mundo onde o tempo está parado.
+		TheWorld: O Stand da dominação absoluta. Seus punhos são brutais, mas o seu verdadeiro poder é reinar sobre o próprio tempo. No mundo congelado só o The World e seu mestre se movem, enquanto todos os outros ficam com um vazio na memória.
+		KingCrimson: O King Crimson apaga o tempo, cortando os segundos que não servem ao seu usuário. Dentro do instante apagado só ele sabe o que acontece. O Epitáfio, o rosto em sua testa, enxerga o futuro próximo, então quem o enfrenta só percebe o golpe depois que ele já aconteceu.
+		HierophantGreen: Um Stand de longo alcance que se desfaz em fios finos como uma teia, chegando muito além do seu usuário. Do seu corpo jorra uma tempestade de esmeraldas. As que erram ricocheteiam nos fios e voltam a buscar o alvo. Ninguém escapa do Emerald Splash.
+		SilverChariot: Um cavaleiro de armadura prateada armado com um florete, tão rápido quanto preciso. Suas estocadas deixam imagens no ar e, quando ele abandona a armadura, nem os olhos conseguem acompanhá-lo.
+		MagiciansRed: Um Stand com cabeça de ave de rapina e domínio absoluto sobre o fogo. Suas chamas obedecem com tanta precisão que queimam só o que ele escolhe, tomando a forma de cruzes e falcões. Nem o aço resiste ao seu calor.
+	}
+
+	Desc: {
+		StarPlatinum: {
+			Skill1: O Star Platinum entra na sua frente e segura os golpes, dando +{0} de defesa por até {1}s. Inimigo que encostar em você leva um contra-ataque de {3} de dano. Aperte de novo para baixar a guarda. Recarga de {2}s.
+			Skill2: Segure para entrar na pose. Depois de 3s de aquecimento, solte para parar o tempo por {0}s. Carregando, você anda mas não usa itens e ainda pode ser atingido. Todo dano causado no tempo parado acerta de uma vez quando ele volta a correr. Recarga de {1}s.
+			Passive: A resistência do Star Platinum passa para você. Com ele invocado, você recebe {0}% menos dano, aplicado à parte das outras reduções.
+			PassiveCalamity: A resistência do Star Platinum passa para você. Com ele invocado, você recebe {0}% menos dano, somado às outras reduções e suavizado pela curva do Calamity.
+			Passive2: A precisão do Star Platinum guia os seus golpes. Com ele invocado, você e ele ganham +{0}% de chance de crítico corpo a corpo.
+		}
+
+		TheWorld: {
+			Skill1: O tempo para só o bastante para você dar um passo até o cursor, a até {1} blocos (mirando mais longe, vai até o limite). Segure para mirar, solte ou clique para ir. Não funciona com o tempo já parado. Recarga de {0}s.
+			Skill2: Segure para entrar na pose. Depois de 3s de aquecimento, solte: ZA WARUDO! O tempo para por {0}s e o The World arremessa {3} facas de {2} de dano que ignoram {5} de defesa, em leque na direção do inimigo mais perto no alcance. Elas ficam suspensas no ar e voam nos inimigos assim que o tempo volta. Você pode ser atingido enquanto carrega. Recarga de {1}s.
+			Passive: O sangue do vampiro corre em você. Você recupera {0}% de cada golpe recebido ao longo de {1}s. Cada golpe se cura no seu próprio tempo.
+		}
+
+		KingCrimson: {
+			Skill1: Segure para marcar o inimigo mais perto do mouse (até {2} blocos) e solte. O tempo salta e você surge atrás dele enquanto o King Crimson desfere um crítico garantido de {0} de dano. Você fica 1s invulnerável. Soltar sem alvo não gasta nada. Recarga de {1}s.
+			Skill2: Apaga {0}s do tempo. Só você vive esses segundos, como um fantasma intocável que não usa itens nem causa dano, enquanto os inimigos perdem você de vista. Recarga de {1}s.
+			Passive: O Epitáfio vê o próximo golpe pesado chegando (5% da sua vida máxima ou mais). Você desvia dele e fica 1s invulnerável. O olho carmesim acima da cabeça brilha quando está pronto. Recarga de {0}s.
+			Passive2: O que o braço do King Crimson atravessa não se fecha. O braço arrancado de um inimigo empalado e o Golpe Apagado deixam uma ferida que sangra por {1}s, causando {0} de dano por segundo sem contar a defesa. Só a ferida mais funda permanece.
+		}
+
+		HierophantGreen: {
+			Skill1: O Hierophant carrega suas esmeraldas e entra em pose. Por {0}s, cada disparo solta {4}x as esmeraldas pequenas de sempre e mais uma esmeralda grande teleguiada de {1} de dano, que ignora {3} de defesa. A recarga de {2}s começa quando o efeito acaba.
+			Skill2: O Hierophant tece uma teia de fios ao seu redor, com {0} blocos de raio e {1} fios, que dura {3}s. Cada fio que um inimigo tocar se rompe e dispara uma esmeralda de {2} de dano, que ignora {5} de defesa e empurra o inimigo para longe. Recarga de {4}s.
+			Passive: Os fios do Hierophant te sustentam no ar. Suas asas duram {0}% mais e voam {1}% mais rápido. Sem asas, um fio sob os seus pés te dá um pulo duplo.
+		}
+
+		SilverChariot: {
+			Skill1: O Silver Chariot entra em guarda de esgrima por {0}s e apara o primeiro golpe contra você. Você salta para trás, invulnerável por 1s, enquanto ele responde com um corte circular de 3 golpes de {1} de dano ({2} no total), que nunca erra o atacante e corta quem estiver perto. Recarga de {3}s.
+			Skill2: Segure para se preparar no lugar e mire com o mouse, depois solte. O Silver Chariot avança {0} blocos num piscar de olhos, levando você junto. Tudo no caminho é cortado e fica preso no lugar (menos chefes) até o golpe final, de {1} de dano. O estrondo da barreira do som atinge quem estiver em volta e não foi cortado, com {3} de dano, e empurra para longe. Você fica invulnerável durante o avanço e por mais 1s. Recarga de {2}s.
+			Passive: Sem o peso da armadura, o Silver Chariot te empresta sua velocidade. Você corre {0}% mais rápido e acelera, freia e vira {1}% mais rápido.
+		}
+
+		MagiciansRed: {
+			Skill1: O Magician's Red explode em chamas e te lança para o alto. Por {0}s, você flutua e voa livremente enquanto ele cospe fogo como um lança-chamas: {2} bolas de fogo por segundo, que explodem com {1} de dano cada. A recarga de {3}s começa quando o efeito acaba.
+			Skill2: Marque com o mouse um inimigo a até {4} blocos e carregue por {0}s, podendo andar mas sem usar itens. CROSSFIRE HURRICANE! Uma cruz de fogo gigante surge sob o alvo com {1} de dano e fica queimando por {2}s, causando {5} de dano três vezes por segundo em quem estiver dentro. Segure para continuar mirando. Soltar sem alvo não gasta nada. Recarga de {3}s.
+			Passive: Todo acerto mágico seu ou do Magician's Red incendeia o inimigo por {1}s, causando {0} de dano mágico por segundo sem contar a defesa. Cada acerto renova as chamas e só a queimadura mais forte permanece.
+		}
+	}
+}
+
+Arrow: {
+	Title: A Flecha perfura a sua alma
+	Subtitle: Escolha o Stand que vai despertar em você
+	Current: Seu Stand atual
+	RangedKind: Ataque à distância
+	MeleeKind: Ataque corpo a corpo
+	Awaken: Despertar {0}
+	Choose: Escolha um Stand
+}

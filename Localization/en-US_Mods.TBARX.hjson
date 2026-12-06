@@ -1,0 +1,316 @@
+Keybinds: {
+	SummonStand.DisplayName: Summon / Dismiss Stand
+	StandSkill1.DisplayName: Stand Ability 1
+	StandSkill2.DisplayName: Stand Ability 2
+	StandArchive.DisplayName: Speedwagon Foundation Archive
+}
+
+Items: {
+	StandArrow: {
+		DisplayName: Stand Arrow
+		Tooltip:
+			'''
+			An ancient arrowhead that awakens the dormant Stand of whoever it pierces
+			Use it to choose which Stand will awaken
+			'''
+	}
+}
+
+Buffs: {
+	MagiBurnBuff: {
+		DisplayName: Crimson Burn
+		Description: Burning in Magician's Red flames
+	}
+
+	KcBleedBuff: {
+		DisplayName: Erased Wound
+		Description: Bleeding from King Crimson's strike
+	}
+}
+
+Projectiles: {
+	KnifeProjectile.DisplayName: The World's Knife
+	StarPlatinumStand.DisplayName: Star Platinum
+	TheWorldStand.DisplayName: The World
+	KingCrimsonStand.DisplayName: King Crimson
+	HierophantGreenStand.DisplayName: Hierophant Green
+	SilverChariotStand.DisplayName: Silver Chariot
+	MagiciansRedStand.DisplayName: Magician's Red
+	MagiFireball.DisplayName: Fireball
+	MagiFalcon.DisplayName: Fire Falcon
+	MagiCross.DisplayName: Crossfire
+	EmeraldShardProjectile.DisplayName: Emerald
+	SharpEmeraldProjectile.DisplayName: Sharp Emerald
+}
+
+Stands: {
+	None: none
+	StarPlatinum: Star Platinum
+	TheWorld: The World
+	KingCrimson: King Crimson
+	HierophantGreen: Hierophant Green
+	SilverChariot: Silver Chariot
+	MagiciansRed: Magician's Red
+}
+
+Skills: {
+	Generic: {
+		Skill1: Ability 1
+		Skill2: Ability 2
+	}
+
+	StarPlatinum: {
+		Skill1: Star Guard
+		Skill2: Star Platinum: The World
+		Passive: Tough
+		Passive2: Pinpoint Precision
+	}
+
+	TheWorld: {
+		Skill1: Stopped-Time Step
+		Skill2: ZA WARUDO
+		Passive: Undying Blood
+	}
+
+	KingCrimson: {
+		Skill1: Erased Strike
+		Skill2: Time Erasure
+		Passive: Epitaph
+		Passive2: Erased Wound
+	}
+
+	HierophantGreen: {
+		Skill1: Sharp Emerald
+		Skill2: 20 Meter Emerald Splash
+		Passive: Threads on the Wind
+	}
+
+	SilverChariot: {
+		Skill1: Parry and Riposte
+		Skill2: Lightning Thrust
+		Passive: Armor Off
+	}
+
+	MagiciansRed: {
+		Skill1: Magician's Flames
+		Skill2: Crossfire Hurricane
+		Passive: Relentless Flame
+	}
+}
+
+UI.PassiveKey: P
+
+Checks: {
+	Life400: 400 max life (15 Life Crystals)
+	Life500: 500 max life (20 Life Fruits)
+	Mana200: 200 max mana (9 Mana Crystals)
+	Mechs: The three mechanical bosses
+	Or: "{0} or {1}"
+	And: "{0} and {1}"
+	ProfanedGuardians: Profaned Guardians
+	ExoMechs: Exo Mechs
+	Consume: Consume: {0}
+}
+
+Messages: {
+	StandStronger: Your Stand grows stronger! (level {0}/{1})
+	NoStand: You have no Stand yet. Use a Stand Arrow.
+	StandAwakened: Your Stand has awakened: {0}  (set its keys in Settings > Controls)
+	ShaderDisabled: TBAR: screen effect disabled ({0})
+	GivenStand: You received the Stand {0} from {1}!
+	WebDeath: "{0} got caught in {1}'s Hierophant Green web"
+}
+
+Commands: {
+	Stand: {
+		Usage: /stand sp | tw | kc | hg | sc | mr | none [character name]
+		Description: Sets your Stand (testing).
+		Reply: Stand: {0}
+		ReplyKeys: Stand: {0} (set its keys in Settings > Controls)
+		NotFound: No player named "{0}" in this world.
+		Gave: Gave the Stand {0} to {1}.
+	}
+
+	StandLevel: {
+		Usage: /standlevel 0-17 (0-49 with Calamity) | auto [character name]
+		Description: Forces your Stand level, or another player's (testing).
+		Forced: Forced level: {0}
+		Auto: Automatic level: {0}
+		ForcedOther: "{0}'s Stand is now at level {1}."
+		AutoOther: "{0}'s Stand is back to its automatic level ({1})."
+		ByOther: "{0} set your Stand to level {1}."
+		AutoByOther: "{0} set your Stand back to its automatic level ({1})."
+	}
+
+	StandCd: {
+		Usage: /standcd [character name]
+		Description: Toggles 5-second cooldowns on every ability, for you or another player (testing).
+		On: Test cooldowns: 5 s on everything.
+		Off: Normal cooldowns.
+		OnOther: Test cooldowns turned on for {0}.
+		OffOther: Normal cooldowns again for {0}.
+		OnByOther: "{0} turned on test cooldowns for you (5 s on everything)."
+		OffByOther: "{0} turned your cooldowns back to normal."
+	}
+
+	NoPermission: Only the server owner and players they allow can use this command.
+
+	StandPerm: {
+		Usage: /standperm add <name> | remove <name> | list
+		Description: Server owner: allows or removes a player's access to the Stand commands.
+		Added: "{0} can now use the Stand commands."
+		Removed: "{0} can no longer use the Stand commands."
+		NotGranted: "{0} wasn't on the list."
+		List: Allowed players: {0}
+		ListEmpty: No allowed players yet, only the server owner.
+		HostOnly: Only the server owner can change permissions.
+		SingleOnly: Permissions only exist in multiplayer, in singleplayer every command works.
+	}
+
+	StandArrow: {
+		Usage: /standarrow [character name]
+		Description: Gives a Stand Arrow to you or to another player.
+		Gave: You received a Stand Arrow.
+		GaveOther: Gave a Stand Arrow to {0}.
+		ByOther: "{0} gave you a Stand Arrow."
+	}
+
+	StandDev: {
+		Description: Dev mode: click milestones in the Archive to force them done/not done (only counts for the Stand level). /standdev reset clears.
+		On: Dev mode ON: open the Archive on the Progress tab and click the milestones.
+		Off: Dev mode off (forced milestones still apply; use /standdev reset to clear).
+		Reset: Forced milestones cleared.
+	}
+}
+
+Archive: {
+	DevHint: DEV MODE: click a milestone to force it done or not done (only for the Stand level)
+	Title: Speedwagon Foundation Archive
+	Subtitle: Classified records on Stand users
+
+	Tabs: {
+		Profile: Profile
+		Skills: Abilities
+		Progress: Progress
+	}
+
+	Level: Level {0}/{1}
+	ModeVanilla: Progression: Vanilla
+	ModeCalamity: Progression: Calamity
+	Locked: ???
+	LockedTitle: Classified record
+	LockedText: The Foundation has no data on this Stand yet, awaken it with a Stand Arrow to unlock its profile.
+	NoKey: unbound
+
+	Tier: {
+		Pre: Pre-Hardmode
+		Hardmode: Hardmode
+		Post: Post-Moon Lord
+	}
+
+	Milestones: Milestones: {0}/{1}
+	DamageTitle: Damage type:
+	DamagePick: click to choose
+	DamageFixed: this Stand's only type
+	DamageOptions: this Stand's options
+
+	Dmg: {
+		Ranged: Ranged
+		Magic: Magic
+		Melee: Physical
+		Summon: Summon
+		Rogue: Rogue
+	}
+
+	ParamTitle: Stand Parameters
+
+	Param: {
+		Power: Destructive Power
+		Speed: Speed
+		Range: Range
+		Durability: Durability
+		Precision: Precision
+		Potential: Potential
+	}
+
+	StatsTitle: Combat data
+	PunchDps: Punches: {0} DPS
+	ThrustDps: Thrusts: {0} DPS
+	ShotsDps: Shots: {0} DPS, ignores {1} defense
+	RushDps: Rush: {0} DPS, ignores {1} defense
+	FinisherLine: Finisher: {0} DPS, ignores {1} defense
+	RangeLine: Range: {0} tiles
+	ShardsLine: Emeralds per shot: {0}
+	DashesLine: Finisher dashes: {0}
+	BleedLine: Bleed: {0} {1} damage per second, for {2}s
+	FireballDps: Fireballs: {0} DPS, exploding in a {1} tile radius
+	FalconLine: Fire falcon: {0} damage, exploding in a {1} tile radius
+	BurnLine: Burn: {0} magic damage per second, for {1}s
+	Skill1Label: Ability 1
+	Skill2Label: Ability 2
+	PassiveLabel: Passive
+	KeysHint: Summon/dismiss: {0}  ·  Archive: {1}  ·  time stop and Time Erasure: hold the key for 1s to end early (keys in Settings > Controls)
+	ProgressText: Each milestone makes your Stand stronger. Bosses count the first time this character defeats them.
+	Next: Next milestone: {0}
+	AllDone: Every milestone complete, your Stand is at its peak!
+
+	Lore: {
+		StarPlatinum: A Stand of overwhelming strength and pinpoint precision. Its eyes catch what no human could see and its fists land before the enemy can blink. When the moment demands it, Star Platinum steps into a world where time stands still.
+		TheWorld: The Stand of absolute domination. Its fists are brutal, but its true power is ruling over time itself. In the frozen world only The World and its master may move, while everyone else is left with a gap in their memory.
+		KingCrimson: King Crimson erases time, cutting out the seconds its user has no use for. Inside the erased moment only its user knows what is happening. Epitaph, the face on its forehead, glimpses the near future, so its foes only notice the blow after it has already landed.
+		HierophantGreen: A long-range Stand that unravels into threads as fine as a spider's web, reaching far beyond its user. A storm of emeralds pours from its body. Those that miss ricochet off its threads and find the target again. No one escapes the Emerald Splash.
+		SilverChariot: A knight in silver armor wielding a rapier, as fast as it is precise. Its thrusts leave afterimages in the air and once it casts off its armor, not even the eye can follow it.
+		MagiciansRed: A Stand with the head of a bird of prey and absolute mastery over fire. Its flames obey so precisely that they burn only what it chooses, taking the shape of crosses and falcons. Not even steel withstands their heat.
+	}
+
+	Desc: {
+		StarPlatinum: {
+			Skill1: Star Platinum steps in front of you and takes the hits, granting +{0} defense for up to {1}s. Enemies that touch you take a counterpunch of {3} damage. Press again to drop the guard. {2}s cooldown.
+			Skill2: Hold to strike the pose. After a 3s warm-up, release to stop time for {0}s. While charging you can move but not use items, and you can still be hit. Every blow dealt in stopped time lands at once when time flows again. {1}s cooldown.
+			Passive: Star Platinum's toughness rubs off on you. While it's summoned, you take {0}% less damage, applied separately from other reductions.
+			PassiveCalamity: Star Platinum's toughness rubs off on you. While it's summoned, you take {0}% less damage, added to your other reductions and softened by Calamity's curve.
+			Passive2: Star Platinum's precision guides your strikes. While it's summoned, you and it gain +{0}% melee critical strike chance.
+		}
+
+		TheWorld: {
+			Skill1: Time stops just long enough for you to step to the cursor, up to {1} tiles away (aiming farther takes you to the limit). Hold to aim, release or click to go. Unavailable while time is already stopped. {0}s cooldown.
+			Skill2: Hold to strike the pose. After a 3s warm-up, release: ZA WARUDO! Time stops for {0}s and The World throws {3} knives of {2} damage that ignore {5} defense, in a fan toward the nearest enemy in range. They hang in the air and fly at enemies the moment time resumes. You can be hit while charging. {1}s cooldown.
+			Passive: The vampire's blood flows through you. You recover {0}% of every hit taken over {1}s. Each hit heals on its own timer.
+		}
+
+		KingCrimson: {
+			Skill1: Hold to mark the enemy nearest the mouse (up to {2} tiles away) and release. Time skips and you appear behind it as King Crimson lands a guaranteed critical strike of {0} damage. You're invulnerable for 1s. Releasing with no target costs nothing. {1}s cooldown.
+			Skill2: Erases {0}s of time. Only you live through them, as an untouchable phantom that can't use items or deal damage, while enemies lose track of you. {1}s cooldown.
+			Passive: Epitaph sees the next heavy blow coming (5% of your max life or more). You dodge it and stay invulnerable for 1s. The crimson eye above your head glows when it's ready. {0}s cooldown.
+			Passive2: What King Crimson's arm pierces does not close. The arm torn out of an impaled enemy and the Erased Strike leave a wound that bleeds for {1}s, dealing {0} damage per second that ignores defense. Only the deepest wound remains.
+		}
+
+		HierophantGreen: {
+			Skill1: Hierophant charges its emeralds and strikes a pose. For {0}s every shot fires {4}x the usual small emeralds plus a large homing emerald of {1} damage that ignores {3} defense. The {2}s cooldown starts when it ends.
+			Skill2: Hierophant weaves a web of threads around you, {0} tiles in radius with {1} threads, lasting {3}s. Every thread an enemy touches snaps and fires an emerald of {2} damage that ignores {5} defense and knocks the enemy away. {4}s cooldown.
+			Passive: Hierophant's threads hold you up in the air. Your wings last {0}% longer and fly {1}% faster. Without wings, a thread under your feet gives you a double jump.
+		}
+
+		SilverChariot: {
+			Skill1: Silver Chariot takes a fencing guard for {0}s and parries the first hit aimed at you. You leap back, invulnerable for 1s, while it answers with a circular slash of 3 hits of {1} damage ({2} total) that never misses the attacker and cuts anyone nearby. {3}s cooldown.
+			Skill2: Hold to wind up in place and aim with the mouse, then release. Silver Chariot dashes {0} tiles in a flash, carrying you along. Everything in its path is cut and pinned in place (except bosses) until the final slash lands for {1} damage. Breaking the sound barrier hits everyone else around you for {3} damage and pushes them away. You're invulnerable during the dash and for 1s after. {2}s cooldown.
+			Passive: Free of its armor's weight, Silver Chariot lends you its speed. You run {0}% faster and accelerate, brake and turn {1}% faster.
+		}
+
+		MagiciansRed: {
+			Skill1: Magician's Red erupts in flames and throws you into the air. For {0}s you float and fly freely while it breathes fire like a flamethrower: {2} fireballs per second that explode for {1} damage each. The {3}s cooldown starts when it ends.
+			Skill2: Mark an enemy up to {4} tiles away with the mouse and charge for {0}s, able to walk but not use items. CROSSFIRE HURRICANE! A giant cross of fire erupts beneath the target for {1} damage and keeps burning for {2}s, scorching anyone inside for {5} damage three times per second. Hold to keep aiming. Releasing with no target costs nothing. {3}s cooldown.
+			Passive: Every magic hit from you or Magician's Red sets the enemy ablaze for {1}s, dealing {0} magic damage per second that ignores defense. Each hit renews the flames and only the strongest burn stays.
+		}
+	}
+}
+
+Arrow: {
+	Title: The Arrow pierces your soul
+	Subtitle: Choose the Stand that will awaken in you
+	Current: Your current Stand
+	RangedKind: Ranged attacks
+	MeleeKind: Close-range attacks
+	Awaken: Awaken {0}
+	Choose: Choose a Stand
+}
