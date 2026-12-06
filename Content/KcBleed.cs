@@ -63,18 +63,6 @@ public class KcBleed : GlobalNPC
 		}
 	}
 
-	public override void PostDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
-	{
-		if (Ticks <= 0) return;
-		Texture2D ic = ModContent.Request<Texture2D>("TBARX/Assets/Stands/KingCrimson/BleedKingDebuff").Value;
-		float a = Math.Min(1f, Ticks / 30f);
-		bool burn = npc.GetGlobalNPC<MagiBurn>().Ticks > 0;
-		Vector2 at = new Vector2(npc.Center.X + (burn ? 14f : 0f), npc.Top.Y - 18f + npc.gfxOffY) - screenPos;
-		float pulse = 1f + 0.08f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 7f + npc.whoAmI);
-		sb.Draw(ic, at, null, new Color(255, 40, 60, 0) * (0.5f * a), 0f, ic.Size() / 2f, 0.7f * pulse * 1.25f, SpriteEffects.None, 0f);
-		sb.Draw(ic, at, null, Color.White * a, 0f, ic.Size() / 2f, 0.7f * pulse, SpriteEffects.None, 0f);
-	}
-
 	public override void DrawEffects(NPC npc, ref Color drawColor)
 	{
 		if (Ticks <= 0) return;

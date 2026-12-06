@@ -233,19 +233,6 @@ public class MagiBurn : GlobalNPC
 			MagiFx.D(npc.Center + Main.rand.NextVector2Circular(npc.width * 0.4f, npc.height * 0.4f), DustID.Torch, Main.rand.NextVector2Circular(2f, 2f) + new Vector2(0f, -1.5f), default, 1.6f);
 	}
 
-	public override void PostDraw(NPC npc, SpriteBatch sb, Vector2 screenPos, Color drawColor)
-	{
-		if (Ticks <= 0) return;
-		Texture2D ic = ModContent.Request<Texture2D>("TBARX/Assets/Stands/MagiciansRed/MagiBurn").Value;
-		float a = Math.Min(1f, Ticks / 30f);
-		float pulse = 1f + 0.08f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 8f + npc.whoAmI);
-		bool bleed = npc.GetGlobalNPC<KcBleed>().Ticks > 0;
-		Vector2 at = new Vector2(npc.Center.X - (bleed ? 14f : 0f), npc.Top.Y - 18f + npc.gfxOffY) - screenPos;
-		Color glow = new Color(255, 120, 30, 0) * (0.5f * a);
-		sb.Draw(ic, at, null, glow, 0f, ic.Size() / 2f, 0.7f * pulse * 1.25f, SpriteEffects.None, 0f);
-		sb.Draw(ic, at, null, Color.White * a, 0f, ic.Size() / 2f, 0.7f * pulse, SpriteEffects.None, 0f);
-	}
-
 	public override void DrawEffects(NPC npc, ref Color drawColor)
 	{
 		if (Ticks <= 0) return;
