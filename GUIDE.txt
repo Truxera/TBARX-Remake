@@ -1,0 +1,106 @@
+Damage per level (all stands) ......... Common/Logic.cs   - StandLevels.DpsVanilla / DpsCalamity
+Damage of one stand (multiplier) ...... Content/Stands.cs - DamageMult in that stand's kit
+Rush damage bonus ..................... Content/Stands.cs - RushDpsMult (default 1.25 = +25%)
+Finisher damage ....................... Content/Stands.cs - FinisherDpsMult
+Auto attack nerf (HG / MR) ............ Content/Stands.cs - AutoMult
+Stand range ........................... Content/Stands.cs - MaxRangeTiles / MinRangeTiles
+Ability cooldowns, durations, and
+  most skill numbers .................. Common/Logic.cs   - StandLevels (one line per value,
+                                          e.g. TimeStopCooldown, BlockSeconds, CutDamageMult,
+                                          ParryCooldown, MagiCrossMult, KnivesPerRing...)
+Time stop max duration ................ Content/Stands.cs - MaxTsSeconds (SP 5, TW 9)
+Passives (Tough, Undying Blood,
+  Armor Off, flight boost...) ......... Common/Logic.cs   - ToughDR, UndyingBloodPct,
+                                          ChariotSpeed/Accel, HgFlightTimeBoost...
+Armor penetration ..................... Common/Logic.cs   - StandLevels.ArmorPen
+Milestones / progression list ......... Common/Progression.cs
+Sound volumes ......................... Content/Stands.cs - Vol... fields in each kit
+Aura / glow color ..................... Content/Stands.cs - AuraColor, Tint
+Animation speed ....................... Content/Stands.cs - new Sheet(path, frames, ticksPerFrame)
+
+------------------------------------------------------------------
+Common/
+------------------------------------------------------------------
+
+Logic.cs ............ THE NUMBERS FILE. StandLevels holds damage tables, cooldowns,
+                      durations, ranges and passive values for every stand.
+                      Also: Sheet (one spritesheet: frames, speed, offsets),
+                      Animator, and the step machines for time stop, block and teleport.
+StandPlayer.cs ...... Per-player data: which stand you have, level, cooldowns, saving,
+                      passives in action, player glow/aura, the bar above the head and
+                      the cooldown panel on the left of the screen.
+                      Also the StandId list and damage type options (StandDmg).
+Progression.cs ...... Milestone list (bosses, life/mana, Calamity items), in order.
+BossTracker.cs ...... Records which players helped kill each boss (milestone credit).
+StandArchive.cs ..... "Speedwagon Foundation Archive" window: stand card, stats sheet,
+                      abilities tab, progress tab. Stand parameters (A-E letters) are here.
+ArrowSelect.cs ...... Screen that opens when you use the Stand Arrow (pick a stand).
+StandCommands.cs .... Chat commands: /stand, /standlevel, /standcd, /standdev, /standarrow.
+CmdPerm.cs .......... Who can use commands in multiplayer (/standperm).
+StandKeys.cs ........ Keybinds (Ability 1, Ability 2, Archive). No default keys.
+StandDamage.cs ...... Final damage bonus from the chosen class (ignores Calamity stealth).
+StandFlask.cs ....... Weapon imbues (flasks) applied by stand hits.
+DamageColor.cs ...... Colors damage numbers when the "Colored Damage Types" mod is on.
+StandSounds.cs ...... Plays stand sounds (distance volume, pauses with the game).
+StandWings.cs ....... Hierophant passive (wing boost) and its thread double jump.
+Net.cs .............. Multiplayer messages (who used what, sync of skills).
+Loc.cs .............. Helper that reads text from the Localization files.
+TimeStopSystem.cs ... Time stop: freezes NPCs and projectiles, stores damage until time
+                      resumes, black-and-white screen, rings, multiplayer stoppers.
+TimeStopAudio.cs .... Pauses music and ambient sounds during time stop.
+TimeStopWorldFx.cs .. Freezes rain, clouds, gore, dust, grass wind during time stop.
+TimeSkipFx.cs ....... Screen effects of King Crimson's Time Erasure.
+
+
+------------------------------------------------------------------
+Content/
+------------------------------------------------------------------
+
+Stands.cs ............ ONE BLOCK PER STAND ("kit"): sprites, frame counts, animation
+                       speed, damage multipliers, range, colors, sounds and volumes,
+                       finisher steps.
+StandKit.cs .......... List of every field a kit can have (with defaults), and
+                       FinisherStep (one move of a finisher: sprite, hit frame, weight,
+                       knockback).
+StandMinion.cs ....... Main stand AI used by all stands: follow, find target, punches,
+                       rush, spawn/despawn, block, time stop, King Crimson skills,
+                       drawing and aura.
+StandMinion.Finishers.cs .. Finisher logic (Star Platinum, King Crimson) and hit helpers.
+StandMinion.World.cs ...... The World's road sign finisher.
+StandMinion.Chariot.cs .... Silver Chariot: thrusts, parry, lightning dash, finisher dashes.
+StandMinion.Hierophant.cs . Hierophant Green: emerald shots, Sharp Emerald, web skill.
+StandMinion.Magi.cs ....... Magician's Red: fireballs, falcon, Magician's Flames, Crossfire.
+KnifeProjectile.cs ... The World's knives (ZA WARUDO).
+EmeraldProjectiles.cs  Hierophant emeralds (small and big).
+HierophantWeb.cs ..... 20 Meter Emerald Splash web.
+MagiProjectiles.cs ... Magician's Red fireball, falcon, cross, explosions and burn debuff.
+KcBleed.cs ........... King Crimson bleed debuff (Erased Wound).
+ChariotCut.cs ........ Holds enemies in place and draws cut marks (Silver dash, KC impale).
+
+
+------------------------------------------------------------------
+Items/
+------------------------------------------------------------------
+
+StandArrow.cs + .png
+
+
+------------------------------------------------------------------
+Localization/
+------------------------------------------------------------------
+
+en-US_Mods.TBARX.hjson .. All English text: stand and skill names, Archive lore and
+                          descriptions, commands, messages.
+pt-BR_Mods.TBARX.hjson .. Same keys in Portuguese. A missing key falls back to English.
+
+
+------------------------------------------------------------------
+Assets/
+------------------------------------------------------------------
+
+Stands/<Stand>/ ... Spritesheets.
+                    If you change the number of frames, update the matching
+                    new Sheet line in Content/Stands.cs.
+Sounds/<Stand>/ ... Sound files, referenced by name in Content/Stands.cs.
+Effects/ .......... TimeStopGray.fx (black-and-white shader source) and TimeSkipVFX.png.
+UI/ ............... Archive background, stand cards and damage type icons.
